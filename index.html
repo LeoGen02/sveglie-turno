@@ -9,7 +9,7 @@
 var h = "";
 try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
 var i = h.lastIndexOf("/"), n = h.slice(0, i), t = h.slice(i + 1);
-if (/^[\w ]{1,40}$/.test(n) && /^(-|\d{4}-\d{2}-\d{2} \d{2}:\d{2}(,\d{4}-\d{2}-\d{2} \d{2}:\d{2}){0,99})$/.test(t)) {
+if (/^[\w ]{1,40}$/.test(n) && /^(-|on|off|\d{4}-\d{2}-\d{2} \d{2}:\d{2}(,\d{4}-\d{2}-\d{2} \d{2}:\d{2}){0,99})$/.test(t)) {
   var u = "shortcuts://run-shortcut?name=" + encodeURIComponent(n) + "&input=text&text=" + encodeURIComponent(t), a = document.getElementById("a");
   a.href = u;
   a.hidden = false;
