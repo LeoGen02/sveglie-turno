@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title></title>
+<style>a{display:block;margin:40vh auto 0;text-align:center;font:600 20px -apple-system,sans-serif}a[hidden]{display:none}</style>
+<a id="a" hidden>Apri</a>
+<script>
+var h = "";
+try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+var i = h.lastIndexOf("/"), n = h.slice(0, i), t = h.slice(i + 1);
+if (/^[\w ]{1,40}$/.test(n) && /^\d{1,2}:\d{2}(,\d{1,2}:\d{2}){0,7}$/.test(t)) {
+  var u = "shortcuts://run-shortcut?name=" + encodeURIComponent(n) + "&input=text&text=" + encodeURIComponent(t), a = document.getElementById("a");
+  a.href = u;
+  a.hidden = false;
+  location.replace(u);
+}
+</script>
